@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "author": "Lumo OS",
+  "editor": "wokwi",
+  "parts": [{ "type": "board-esp-mosaico", "id": "esp", "top": 0, "left": 0, "attrs": {} }],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []]
+  ],
+  "dependencies": {}
+}

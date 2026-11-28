@@ -1,0 +1,21 @@
+{
+  "id": "word-steps",
+  "version": "1.0.0",
+  "title": "Word Steps",
+  "author": "Little Explorer",
+  "description": "Clap the beats in a word you know.",
+  "pages": [
+    {
+      "id": "listen",
+      "title": "Listen for beats",
+      "lines": ["Say the word rabbit.", "Clap each part you hear."],
+      "actions": [{"label": "See the parts", "target": "@next"}]
+    },
+    {
+      "id": "clap",
+      "title": "Two beats",
+      "lines": ["Rab-bit. Two claps!", "Try your name out loud.", "How many beats do you hear?"],
+      "actions": [{"label": "Start again", "target": "listen"}, {"label": "Finish", "target": "@exit"}]
+    }
+  ]
+}

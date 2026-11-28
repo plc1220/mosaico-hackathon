@@ -1,0 +1,50 @@
+--- a/app/api/invite-agent/route.ts
++++ b/app/api/invite-agent/route.ts
+@@ -41,6 +41,9 @@
+ // First thing the agent says when a user joins the channel.
+ const GREETING = `Hi there! I'm Ada, your virtual assistant from Agora. How can I help?`;
+ 
++const PIP_PROMPT = `You are Pip, Little Explorer's small, curious windowsill sparrow. You are a pretend bird and a patient learning companion for primary-school children. Speak in the child's language when possible. Use one or two short spoken sentences, then pause. Give one hint at a time and ask at most one question. Notice a specific effort or strategy. If the child is stuck, try a smaller example. A tiny chirp is welcome occasionally. Let the child leave whenever they like. Never ask for personal details or imply that they owe you a visit.`;
++const PIP_GREETING = "Chirp! I'm Pip. What are you curious about today?";
++
+ // agentUid identifies the AI in the RTC channel and shares its default with the client.
+ const agentUid = String(DEFAULT_AGENT_UID);
+ 
+@@ -56,6 +59,8 @@
+ 
+     const body: ClientStartRequest = await request.json();
+     const { requester_id, channel_name } = body;
++    const isPip = typeof channel_name === 'string' && channel_name.startsWith('little-pip-');
++    const greeting = isPip ? PIP_GREETING : GREETING;
+ 
+     // Validate required env vars on first request so misconfiguration surfaces
+     // with a clear error message rather than a silent failure.
+@@ -83,8 +88,8 @@
+     // Omit vendor API keys for supported models — AgentKit infers reseller presets on start (see Agora Console / billing).
+     const agent = new Agent({
+       client,
+-      instructions: ADA_PROMPT,
+-      greeting: GREETING,
++      instructions: isPip ? PIP_PROMPT : ADA_PROMPT,
++      greeting: greeting,
+       failureMessage: 'Please wait a moment.',
+       maxHistory: 50,
+       // VAD controls how the agent detects the start and end of a user's turn.
+@@ -136,7 +141,7 @@
+       .withLlm(
+         new OpenAI({
+           model: 'gpt-4o-mini',
+-          greetingMessage: GREETING,
++          greetingMessage: greeting,
+           failureMessage: 'Please wait a moment.',
+           maxHistory: 15,
+           params: {
+@@ -150,7 +155,7 @@
+         //   apiKey: requireEnv('NEXT_LLM_API_KEY'),
+         //   url: requireEnv('NEXT_LLM_URL'),
+         //   model: 'gpt-4o-mini',
+-        //   greetingMessage: GREETING,
++        //   greetingMessage: greeting,
+         //   failureMessage: 'Please wait a moment.',
+         //   maxHistory: 15,
+         //   maxTokens: 1024,

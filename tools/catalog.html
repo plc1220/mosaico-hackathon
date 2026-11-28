@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App catalog · Lumo OS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "DM Sans",system-ui,sans-serif;
+      background: #f8f6ef;
+      color: #303620;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    main {
+      width: min(100% - 36px,760px);
+      margin: 48px auto 72px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #b9beab;
+    }
+
+    header p {
+      margin: 0;
+      color: #596149;
+      font-weight: 600;
+    }
+
+    h1,h2,p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin: 6px 0 0;
+      font-size: clamp(36px,7vw,58px);
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+
+    h2 {
+      font-size: 23px;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    header img {
+      width: 116px;
+      height: 92px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: 50% 35%;
+      image-rendering: pixelated;
+    }
+
+    section {
+      margin-top: 33px;
+    }
+
+    .publish {
+      background: #e9edde;
+      border: 1px solid #d3d9c7;
+      padding: 22px;
+      border-radius: 12px;
+    }
+
+    .publish h2 {
+      margin-bottom: 8px;
+    }
+
+    .publish p {
+      line-height: 1.5;
+      color: #474f3a;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      font: inherit;
+    }
+
+    input::file-selector-button,button {
+      font: inherit;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    input::file-selector-button {
+      border: 1px solid #929e80;
+      background: #f8f6ef;
+      color: #26371f;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    button {
+      border: 0;
+      background: #33472d;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .48;
+      cursor: default;
+    }
+
+    #status {
+      margin: 0;
+    }
+
+    #status:not(:empty) {
+      margin-top: 12px;
+    }
+
+    a {
+      color: #244a31;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible,button:focus-visible,input:focus-visible {
+      outline: 3px solid #3f7428;
+      outline-offset: 4px;
+    }
+
+    ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    li {
+      border-top: 1px solid #d6d7c8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 0;
+    }
+
+    li h3 {
+      font-size: 18px;
+      margin: 0 0 3px;
+    }
+
+    li p {
+      margin: 5px 0;
+      line-height: 1.4;
+    }
+
+    li small {
+      color: #58634d;
+    }
+
+    li a {
+      padding: 12px 2px;
+      font-size: .875rem;
+      white-space: nowrap;
+    }
+
+    #empty {
+      color: #596149;
+    }
+
+    @media(max-width:450px) {
+      main {
+        margin-top: 24px;
+      }
+      header img {
+        width: 74px;
+        height: 66px;
+      }
+      .controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      input {
+        width: 100%;
+        flex: auto;
+      }
+      .publish {
+        padding: 16px;
+      }
+      li {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+      }
+      li a {
+        padding: 8px 2px;
+      }
+    }
+  </style>
+  <script src="/catalog.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p>Lumo OS</p>
+        <h1>App catalog</h1>
+      </div>
+      <img src="/art.png" alt="" width="116" height="92">
+    </header>
+    <section class="publish" aria-labelledby="add-title">
+      <h2 id="add-title">Add an app</h2>
+      <p>Choose a contributor’s JSON file to publish it to the preview on this Mac.</p>
+      <form id="publish">
+        <div class="controls">
+          <input id="file" type="file" accept="application/json,.json" aria-label="App package JSON" required>
+          <button id="submit" type="submit">Publish app</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="library">
+      <h2 id="library">Published apps</h2>
+      <p id="empty" role="status">Loading catalog…</p>
+      <ul id="apps"></ul>
+    </section>
+  </main>
+</body>
+</html>

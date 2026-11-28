@@ -1,0 +1,3 @@
+dependencies:
+  esp_emote_gen_player:
+    path: esp_emote_gen_player

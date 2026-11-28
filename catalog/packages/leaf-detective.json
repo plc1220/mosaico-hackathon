@@ -1,0 +1,27 @@
+{
+  "id": "leaf-detective",
+  "version": "1.0.0",
+  "title": "Leaf Detective",
+  "author": "Little Explorer",
+  "description": "Follow the tiny paths inside a leaf.",
+  "pages": [
+    {
+      "id": "the-clue",
+      "title": "Look at a leaf",
+      "lines": ["Little lines cross a leaf.", "What do the veins carry?"],
+      "actions": [{"label": "Water", "target": "water"}, {"label": "Sunlight", "target": "light"}]
+    },
+    {
+      "id": "water",
+      "title": "Follow the water",
+      "lines": ["Water travels from roots", "up the stem, then into", "the veins of each leaf."],
+      "actions": [{"label": "Look again", "target": "the-clue"}, {"label": "Finish", "target": "@exit"}]
+    },
+    {
+      "id": "light",
+      "title": "A hint",
+      "lines": ["Sunlight falls on the leaf.", "Think of what roots take", "in from damp soil."],
+      "actions": [{"label": "Try again", "target": "the-clue"}, {"label": "Finish", "target": "@exit"}]
+    }
+  ]
+}

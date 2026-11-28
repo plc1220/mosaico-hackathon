@@ -1,0 +1,13 @@
+version: "0.0.1"
+license: "Apache-2.0"
+description: Espressif emote player with ESP-IDF 6 and launcher lifecycle support
+url: https://github.com/espressif2022/esp_emote_gen_player/tree/9bec4aa737dcea2a58686df0dc1a87bbc53ceb9b
+dependencies:
+  idf: ">=6.2"
+  espressif/cjson: "^1.7.19"
+  espressif/esp_mmap_assets:
+    version: "^2.0.1"
+    public: true
+  espressif2022/esp_emote_gfx:
+    version: "==3.0.5"
+    public: true
